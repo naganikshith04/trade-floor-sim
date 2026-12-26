@@ -1,0 +1,6 @@
+# Development seeds, free to use while tuning the prompt.
+1
+2
+3
+4
+5

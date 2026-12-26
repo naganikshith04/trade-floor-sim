@@ -1,0 +1,5 @@
+ollama==0.6.5
+pydantic==2.14.4
+rich==15.0.0
+# Used by the property test; listed here so a plain `pip install -r requirements.txt pytest` can run the suite.
+hypothesis==6.179.0

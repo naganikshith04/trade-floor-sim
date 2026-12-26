@@ -1,0 +1,47 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      HYPOTHESIS_PROFILE: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: python -m pytest
+      - run: python -m tradefloor sample --db sample.sqlite
+      - run: python -m tradefloor verify 1 --db sample.sqlite --no-anim
+      - run: python -m tradefloor play --agent greedy --seed 2 --db smoke.sqlite --no-anim
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-${{ matrix.os }}
+          path: sample.sqlite
+
+  cross-verify:
+    needs: test
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            from: windows-latest
+          - os: windows-latest
+            from: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: sample-${{ matrix.from }}
+      - run: python -m tradefloor verify 1 --db sample.sqlite --no-anim

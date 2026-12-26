@@ -1,0 +1,55 @@
+[
+  {
+    "dialogue_id": "synthetic-deal",
+    "chat_logs": [
+      {"id": "mturk_agent_1", "text": "Synthetic example, not CaSiNo data.", "task_data": {}},
+      {
+        "id": "mturk_agent_1",
+        "text": "Submit-Deal",
+        "task_data": {
+          "issue2youget": {"Food": "3", "Water": "1", "Firewood": "0"},
+          "issue2theyget": {"Food": "0", "Water": "2", "Firewood": "3"}
+        }
+      },
+      {"id": "mturk_agent_2", "text": "Accept-Deal", "task_data": {}}
+    ],
+    "participant_info": {
+      "mturk_agent_1": {
+        "value2issue": {"High": "Food", "Medium": "Water", "Low": "Firewood"},
+        "outcomes": {"points_scored": 19}
+      },
+      "mturk_agent_2": {
+        "value2issue": {"High": "Firewood", "Medium": "Water", "Low": "Food"},
+        "outcomes": {"points_scored": 23}
+      }
+    }
+  },
+  {
+    "dialogue_id": "synthetic-walk-away",
+    "chat_logs": [{"id": "mturk_agent_2", "text": "Walk-Away", "task_data": {}}],
+    "participant_info": {
+      "mturk_agent_1": {
+        "value2issue": {"High": "Food", "Medium": "Water", "Low": "Firewood"},
+        "outcomes": {"points_scored": 5}
+      },
+      "mturk_agent_2": {
+        "value2issue": {"High": "Water", "Medium": "Food", "Low": "Firewood"},
+        "outcomes": {"points_scored": 5}
+      }
+    }
+  },
+  {
+    "dialogue_id": "synthetic-unfinished",
+    "chat_logs": [{"id": "mturk_agent_1", "text": "Still talking.", "task_data": {}}],
+    "participant_info": {
+      "mturk_agent_1": {
+        "value2issue": {"High": "Food", "Medium": "Water", "Low": "Firewood"},
+        "outcomes": {"points_scored": 0}
+      },
+      "mturk_agent_2": {
+        "value2issue": {"High": "Water", "Medium": "Food", "Low": "Firewood"},
+        "outcomes": {"points_scored": 0}
+      }
+    }
+  }
+]
